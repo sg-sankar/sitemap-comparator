@@ -1,54 +1,61 @@
 # 🗺️ Sitemap Comparator
+**See exactly where your competitor is winning — and where they're not.**
 
-**SEO Competitive Intelligence Tool** — Compare two websites' sitemaps side-by-side.
+A free, open-source SEO competitive intelligence tool that compares two websites' sitemaps side-by-side — in seconds. No login. No payment. No fluff.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/YOUR_USERNAME/sitemap-comparator)
-
-## Features
-
-- **Overview** — Sitemaps processed, total URLs, errors per site
-- **URL Analysis** — Unique to A, Unique to B, Shared URLs — all downloadable as CSV
-- **N-Grams (1–5)** — Competitive keyword gap analysis with rank comparison
-- **Directories** — Side-by-side directory tree with depth tabs (1/2/3/All)
-- **Freshness** — lastmod date bucket comparison with grouped bar charts
-- **Signals** — changefreq & priority comparison
-- **Recursive parsing** — robots.txt → sitemap index → child sitemaps → URLs (no depth limit)
-- **Deduplication** — Visited-set prevents double-fetching the same sitemap
-- **CSV downloads** — Every section has a download button
+[![Live App](https://img.shields.io/badge/Live%20App-Vercel-000000?style=flat-square&logo=vercel)](https://sitemap-comparator.vercel.app)
+[![Built by Sankar](https://img.shields.io/badge/Built%20by-Sankar%20Gurumurthy-2563eb?style=flat-square)](https://www.linkedin.com/in/sankar-gurumurthy-a1044a136/)
+[![GitHub](https://img.shields.io/badge/GitHub-sg--sankar-111827?style=flat-square&logo=github)](https://github.com/sg-sankar)
 
 ---
 
-## 🚀 Deploy to Vercel (Free)
+## 🚀 Try it live
+**[https://sitemap-comparator.vercel.app](https://sitemap-comparator.vercel.app)**
 
-### Step 1 — Push to GitHub
-
-```bash
-# Create a new GitHub repo, then:
-git init
-git add .
-git commit -m "Initial commit: Sitemap Comparator v1"
-git remote add origin https://github.com/YOUR_USERNAME/sitemap-comparator.git
-git push -u origin main
-```
-
-### Step 2 — Deploy on Vercel
-
-1. Go to [vercel.com](https://vercel.com) → Sign up / Log in with GitHub
-2. Click **"Add New Project"**
-3. Import your `sitemap-comparator` repository
-4. Leave all settings as default (Next.js is auto-detected)
-5. Click **"Deploy"**
-6. ✅ Your app is live at `https://sitemap-comparator-xxx.vercel.app`
-
-### Step 3 — Custom Domain (optional)
-
-In Vercel dashboard → Settings → Domains → Add your domain.
+No signup. No install. Just paste two URLs and go.
 
 ---
 
-## 💻 Run Locally
+## What it does
+
+Paste any `robots.txt` or `sitemap.xml` URL for two competing sites and get a full side-by-side breakdown of their content architecture:
+
+- **Overview** — total URLs, sitemaps processed, and errors per site at a glance
+- **URL Analysis** — exactly which URLs are unique to each site and which are shared — all exportable as CSV
+- **N-Gram Analysis (1–5)** — the words and phrases dominating each site's URL structure — reveals content strategy and keyword gaps instantly
+- **Directory Breakdown** — side-by-side directory tree at depth 1, 2, 3 or full — shows where each site is investing content budget
+- **Freshness Comparison** — lastmod date bucketing with grouped bar charts — see who's publishing actively and who's gone quiet
+- **Signals** — changefreq and priority comparison across both sites
+
+---
+
+## Who it's for
+
+SEO professionals who want to understand a competitor's content strategy without paying for expensive tools. This tells you:
+
+- Which content areas your competitor has that you don't (and vice versa)
+- Where they're actively publishing vs where they've abandoned content
+- How their URL and keyword strategy compares to yours
+- Which directories are growing and which are stale
+- Content gaps you can exploit — surfaced from the sitemap, not guesswork
+
+---
+
+## Supports
+
+- `robots.txt` — auto-discovers all sitemaps for both sites
+- `sitemap.xml` — direct sitemap files
+- Sitemap index files — fetches all child sitemaps automatically
+- Nested sitemaps — multi-level index files, no depth limit
+- Deduplication — visited-set prevents double-fetching the same sitemap
+
+---
+
+## Run locally
 
 ```bash
+git clone https://github.com/sg-sankar/sitemap-comparator
+cd sitemap-comparator
 npm install
 npm run dev
 # Open http://localhost:3000
@@ -56,61 +63,21 @@ npm run dev
 
 ---
 
-## ⚠️ Important Notes
+## Stack
 
-### Vercel Hobby Tier — 10s Function Timeout
-The free Vercel plan limits serverless functions to **10 seconds**. For large sites with many sitemaps, this may not be enough.
-
-**Solutions:**
-- Upgrade to Vercel Pro ($20/mo) → functions get up to 60s
-- Or use `robots.txt` input (often faster than sitemap index)
-
-### CORS
-Sitemaps are fetched **server-side** via the Vercel API route, so there are no CORS issues regardless of the target site.
-
-### URL Cap
-Max **500,000 URLs per site** to prevent memory issues. A warning banner appears if the cap is hit.
-
-### Gzipped Sitemaps
-`.xml.gz` sitemaps are not currently supported. Most sites also serve uncompressed versions.
+| Tool | Purpose |
+|------|---------|
+| [Next.js](https://nextjs.org) | App framework |
+| [Vercel](https://vercel.com) | Hosting & serverless API |
+| [Recharts](https://recharts.org) | Charts |
 
 ---
 
-## 📁 Project Structure
+## Built by
+**Sankar Gurumurthy** — Head of AI SEO & Marketing Data Scientist
 
-```
-sitemap-comparator/
-├── pages/
-│   ├── index.js              ← Main app (input + loading + results)
-│   └── api/
-│       └── fetch-sitemap.js  ← Server-side sitemap fetcher (CORS proxy)
-├── components/
-│   ├── OverviewTab.js
-│   ├── URLAnalysisTab.js
-│   ├── NGramsTab.js
-│   ├── DirectoriesTab.js
-│   ├── FreshnessTab.js
-│   └── SignalsTab.js
-├── utils/
-│   ├── ngramEngine.js        ← 1–5 gram extraction & comparison
-│   ├── directoryUtils.js     ← Directory tree building
-│   ├── freshnessUtils.js     ← lastmod bucketing
-│   └── csvExporter.js        ← CSV download helper
-├── styles/
-│   └── globals.css
-└── README.md
-```
+[LinkedIn](https://www.linkedin.com/in/sankar-gurumurthy-a1044a136/) · [GitHub](https://github.com/sg-sankar)
 
 ---
 
-## 🔮 Planned (v2)
-
-- Support for 3+ sites simultaneously
-- Upload .xml file directly
-- Sitemap diff (track changes over time)
-- Page speed / Core Web Vitals integration
-- Export full report as PDF
-
----
-
-Built with Next.js · Deployed on Vercel · Free to use
+*Open source · Free forever · No login required*
